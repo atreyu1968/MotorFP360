@@ -1,17 +1,21 @@
 # Hoja de ruta MotorFP360
 
-- RC4.4: base local, TEB original precargado; vigencia pendiente.
-- RC4.5: TUM, 4 RA y 34 CE; conservar literalidad normativa y diferenciar IGIC didáctico.
-- RC4.6: GTH, 4 RA y 33 CE.
-- RC5: biblioteca Administración y Gestión.
-- v0.2.7: auditoría normativa.
-- v0.3: programación didáctica.
-- v0.4: evaluación configurable.
+## Estado local: v0.4 RC7
+- v0.2: biblioteca curricular y auditoría normativa.
+- v0.3: programación, identidad visual, exportación y expedientes.
+- v0.4 RC1–RC7: instrumentos, pesos CE y RA, condiciones, recuperación, penalizaciones y trazabilidad.
+- Paquete local: 127 archivos; 37 suites Node ejecutadas correctamente.
+- SHA-256 ZIP: 17541159a494c36038faa05b6ae41e2a212d652234efc958ba143eace0a48773
+
+## Pendientes
+- RC8: configuración de portafolios y pruebas.
+- RC9: simulación y auditoría; consolidación v0.4.
 - v0.5: motor editorial.
 - v0.6: portafolios, pruebas y simuladores.
-- v0.7: calificación y recuperación por CE.
+- v0.7: calificación integrada.
 - v0.8: API multiproveedor.
 - v0.9: Windows y SQLite.
 - v1.0: auditoría integral.
 
-Cada entrega requiere pruebas reproducibles, trazabilidad de fuentes, documentación de limitaciones y ausencia de secretos o datos reales de alumnado. La migración del código local sigue pendiente de verificación remota.
+## Publicación
+Migración parcial: trazabilidad.js publicado; el paquete completo local todavía no está publicado. Pendientes pruebas de navegador y cotejo normativo. No publicar secretos ni datos reales del alumnado.
