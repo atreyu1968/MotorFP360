@@ -1,0 +1,31 @@
+name: MotorFP360 CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Comprobar código y pruebas
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html || { echo "Migración incompleta: falta index.html"; exit 1; }
+          count=0
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+            if [[ "$(basename "$file")" == pruebas*.js ]]; then
+              (cd "$(dirname "$file")" && node "$(basename "$file")")
+              count=$((count+1))
+            fi
+          done < <(find . -type f -name '*.js' -not -path './.git/*' -not -path '*/node_modules/*' -print0)
+          test "$count" -gt 0 || { echo "No hay pruebas"; exit 1; }
+          echo "Suites ejecutadas: $count"
